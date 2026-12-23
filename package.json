@@ -1,0 +1,6 @@
+{
+    "urls": [
+        ["rotary_phone_reader/__init__.py", "rotary_phone_reader/__init__.py"],
+        ["rotary_phone_reader/decoder.py", "rotary_phone_reader/decoder.py"]
+    ]
+}
