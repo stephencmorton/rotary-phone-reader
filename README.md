@@ -12,6 +12,8 @@ This code is interrupt-driven so your main program is free to do whatever you wa
 
 Copy this to your `/lib/` folder and you're ready to go.
 
+Copy `prefs.example.json` to `prefs.json` and set your Wi-Fi details.
+
 _This has no dependencies beyond `machine` and `time` that are already part of micropython._
 
 ## Getting Started
