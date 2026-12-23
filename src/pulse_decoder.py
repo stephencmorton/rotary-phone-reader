@@ -19,8 +19,9 @@ import machine
 import time
 
 # Public API
-gpio_pin_number    = 7      # See note in header
-has_virtual_timers = False  # ESP32 does not have virtual timers.
+board              = "ESP32-C6"  # "ESP32-C6" or "ESP32-WROOM"
+gpio_pin_number    = {"ESP32-C6": 2, "ESP32-WROOM": 14}[board]  # See note in header. WROOM uses GPIO 6-11 for flash.
+has_virtual_timers = False  # MicroPython does not support virtual timers on either board.
 
 
 # Define GPIO pin for pulse input

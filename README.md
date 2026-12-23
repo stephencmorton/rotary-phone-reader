@@ -1,7 +1,7 @@
 # rotary-phone-reader
 **Micropython** code for your embedded project to read dialled numbers from a rotary phone. Use an old phone as an input device for your retro-futuristic project.
 
-I designed this for an ESP32 board, but I think any board that is supported by the micropython `machine` module will work.
+I designed this for ESP32-C6 and classic ESP32-WROOM boards, but I think any board that is supported by the micropython `machine` module will work.
 
 This code is interrupt-driven so your main program is free to do whatever you want. You can poll for a dialed number, or register a callback to run once a number is dialed.
 
@@ -75,7 +75,8 @@ def main():
 
 ## Configurable items
 
-- `gpio_pin_number` - integer - Which ESP32 GPIO pin you want to use. Must support an internal pull-up resistor.
+- `board` - string - `"ESP32-C6"` (default) or `"ESP32-WROOM"`. Edit it in `pulse_decoder.py`; it selects the default GPIO pin.
+- `gpio_pin_number` - integer - Which ESP32 GPIO pin you want to use (default 2 on ESP32-C6, 14 on ESP32-WROOM). Must support an internal pull-up resistor.
 - `virtual_timers` - boolean -  Whether your device supports virtual timers. (default `False`. The ESP32 does not.) The program will choose timers 0, and 1. You can change those too, if you want.
 - Various pulse characteristics if you really want `*DURATION*`, `*DELAY*`, `*TIMEOUT*`, `*TOLERANCE*`. But you should not have to touch them.
 
