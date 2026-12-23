@@ -12,8 +12,6 @@ This code is interrupt-driven so your main program is free to do whatever you wa
 
 Copy this to your `/lib/` folder and you're ready to go.
 
-Copy `prefs.example.json` to `prefs.json` and set your Wi-Fi details.
-
 _This has no dependencies beyond `machine` and `time` that are already part of micropython._
 
 ## Getting Started
@@ -74,6 +72,19 @@ def main():
     # do more stuff
 ```
 
+
+## Hook switch and deep sleep
+
+[main.py](src/main.py) keeps the board in deep sleep until the receiver is lifted, so it can stay powered from a battery.
+
+| Signal | ESP32-C6 | ESP32-WROOM | Wiring |
+|---|---|---|---|
+| Dial pulses | GPIO2 | GPIO14 | Normally closed contact between the pin and 3V3: high at rest, low during each pulse |
+| Hook switch | GPIO3 | GPIO33 | Contact between the pin and 3V3 that closes when the receiver is lifted, plus an external 1M resistor from the pin to ground |
+
+Copy `main.py`, `pulse_decoder.py` and `prefs.json` (made from `prefs.example.json`) to the board.
+
+The board is unreachable over USB while asleep, so lift the receiver before connecting to it.
 
 ## Configurable items
 
